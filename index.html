@@ -1090,18 +1090,6 @@
       color: var(--accent-label);
     }
 
-    .designation-note {
-      display: inline-block;
-      margin-top: 0.4rem;
-      background: var(--surface-warm);
-      border: 1px solid var(--border);
-      color: var(--slate);
-      font-size: 0.82rem;
-      font-weight: 500;
-      padding: 0.25rem 0.65rem;
-      border-radius: 4px;
-    }
-
     .exp-period {
       background: var(--forest-soft);
       color: var(--accent-label);
@@ -1642,20 +1630,64 @@
       }
     }
 
-    /* ===== Portfolio Deck Viewer ===== */
+    /* ===== Portfolio Deck Viewer (Status-Style Auto-Loop) ===== */
     .pf-viewer { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
-    .pf-stage { position: relative; background: #0c141b; aspect-ratio: 1376 / 768; }
-    .pf-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .pf-stage { position: relative; background: #0c141b; aspect-ratio: 1376 / 768; overflow: hidden; }
+    .pf-stage img { width: 100%; height: 100%; object-fit: contain; display: block; transition: opacity 0.25s ease; }
+    .pf-status-bars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 5px;
+      padding: 10px 12px 18px;
+      background: linear-gradient(to bottom, rgba(12, 20, 27, 0.72), transparent);
+    }
+    .pf-seg {
+      height: 3.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+    }
+    .pf-seg-fill {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--amber-light);
+      border-radius: 999px;
+    }
+    .pf-seg.is-done .pf-seg-fill { width: 100%; }
+    .pf-status-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      z-index: 4;
+      background: rgba(12, 20, 27, 0.76);
+      color: #f8fafc;
+      border: 1px solid rgba(227, 184, 104, 0.35);
+      border-radius: 999px;
+      padding: 0.22rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      pointer-events: none;
+    }
     .pf-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.85rem 1.1rem; border-top: 1px solid var(--border); }
-    .pf-nav { display: flex; align-items: center; gap: 0.6rem; }
-    .pf-nav button { font: inherit; font-weight: 700; font-size: 0.85rem; padding: 0.5rem 0.95rem; border-radius: var(--radius); border: 1px solid var(--pill-border); background: var(--white); color: var(--heading-color); cursor: pointer; }
+    .pf-nav { display: flex; align-items: center; gap: 0.55rem; }
+    .pf-nav button { font: inherit; font-weight: 700; font-size: 0.85rem; padding: 0.5rem 0.9rem; border-radius: var(--radius); border: 1px solid var(--pill-border); background: var(--white); color: var(--heading-color); cursor: pointer; }
     .pf-nav button:hover:not(:disabled) { background: var(--forest-soft); border-color: var(--forest); }
-    .pf-nav button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pf-nav button.is-playing { border-color: var(--amber); color: var(--accent-label); }
     .pf-count { font-size: 0.85rem; font-weight: 700; color: var(--slate); min-width: 4.5rem; text-align: center; }
     .pf-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
     .pf-thumbs { display: flex; gap: 0.45rem; overflow-x: auto; padding: 0.7rem 1.1rem 0.9rem; border-top: 1px solid var(--border); }
     .pf-thumbs button { flex: 0 0 auto; padding: 0; border: 2px solid transparent; border-radius: 4px; background: none; cursor: pointer; opacity: 0.65; }
-    .pf-thumbs button[aria-current="true"] { border-color: var(--forest-mid); opacity: 1; }
+    .pf-thumbs button[aria-current="true"] { border-color: var(--amber-light); opacity: 1; }
     .pf-thumbs img { width: 96px; height: auto; display: block; border-radius: 2px; }
     .pf-text { margin-top: 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--white); }
     .pf-text summary { cursor: pointer; padding: 0.9rem 1.1rem; font-weight: 700; color: var(--heading-color); }
@@ -1830,7 +1862,7 @@
       </div>
       <div class="hero-actions hero-anim-3">
         <a
-          href="https://drive.google.com/uc?export=download&amp;id=1qTdYLF2kCX2ypAVDBZVrm82FYcen8hA2"
+          href="https://drive.google.com/uc?export=download&amp;id=1NpE3iV6kOne0s3BvdS_-4cZ4vSzk4Lhj"
           target="_blank"
           rel="noopener"
           class="btn btn-amber"
@@ -1838,7 +1870,7 @@
           Download CV (PDF)
         </a>
         <a
-          href="https://drive.google.com/file/d/1qTdYLF2kCX2ypAVDBZVrm82FYcen8hA2/view"
+          href="https://drive.google.com/file/d/1NpE3iV6kOne0s3BvdS_-4cZ4vSzk4Lhj/view"
           target="_blank"
           rel="noopener"
           class="btn btn-ghost"
@@ -1870,7 +1902,7 @@
     </div>
     <div class="snap-cell amber-accent">
       <span class="snap-label">Hiring &amp; Mobility</span>
-      <span class="snap-value">Open to Senior Production Roles &bull; Immediate / Discussable Joining</span>
+      <span class="snap-value">Open to Senior Production Roles &bull; Notice &amp; Location Discussable</span>
     </div>
   </div>
 </div>
@@ -1908,11 +1940,11 @@
       </div>
       <div class="recruiter-fit-grid">
         <div class="role-alignment-bar">
-          <strong>Target Roles:</strong> Senior Production Manager &bull; Production Manager &bull; Manufacturing Manager &bull; Production &amp; QC Manager &bull; Packaging Operations Manager &bull; Production Excellence Manager (Tea Manufacturing, Food Processing &amp; FMCG).
+          <strong>Target Roles:</strong> Senior Production Manager &bull; Production Manager &bull; Manufacturing Manager &bull; Plant / Factory Operations &bull; Production &amp; QC Manager &bull; Packaging Operations Manager (Tea Manufacturing, Food Processing &amp; FMCG).
         </div>
         <div class="availability-box">
           <strong>Availability &amp; Location</strong>
-          Based in Howrah / Kolkata, West Bengal. Open to leadership opportunities in West Bengal and across India; available for immediate or mutually agreed joining.
+          Based in Howrah / Kolkata, West Bengal. Open to leadership opportunities in West Bengal and across India; notice period and joining timeline available upon discussion.
         </div>
       </div>
     </div>
@@ -2002,7 +2034,7 @@
     <div class="section-header">
       <div class="section-title-group">
         <h2>Career Timeline &amp; Experience</h2>
-        <span class="section-subtitle">2016 – 2026 &bull; Progressive Tea &amp; FMCG Operations</span>
+        <span class="section-subtitle">2016 – Present &bull; Progressive Tea &amp; FMCG Operations</span>
       </div>
       <div class="section-controls">
         <button type="button" class="ctrl-btn section-toggle-btn" data-target="experienceBody" aria-expanded="true">&minus; Collapse Section</button>
@@ -2029,30 +2061,30 @@
                 <div class="exp-company">Premier Tea Limited | Kolkata, West Bengal</div>
               </div>
             </div>
-            <span class="exp-period">May 2026 – October 2026</span>
+            <span class="exp-period">May 2026 – Present</span>
           </div>
 
           <div class="exp-group-label">Direct Production Ownership &amp; Systems Implemented</div>
           <ul class="clean-list">
-            <li><strong>End-to-End Domestic &amp; Export Production:</strong> Managed daily shop-floor operations across tea cleaning systems, tea blending systems, automated tea-bag packaging lines, FFS lines, bulk tea packing, decorative caddies, and custom client orders to meet planned output, quality, and delivery schedules.</li>
-            <li><strong>Production MIS &amp; Real-Time Tracking Systems:</strong> Introduced structured production MIS reporting and real-time production tracking to monitor shift-wise output, machine utilization, downtime reasons, and order status.</li>
-            <li><strong>Online Efficiency Monitoring &amp; Process Improvement:</strong> Implemented active online efficiency monitoring on running lines to identify micro-stops early, tighten changeover discipline, and improve line throughput.</li>
-            <li><strong>Preventive Maintenance Stock Inventory &amp; Vendor Coordination:</strong> Established preventive maintenance (PM) spare-parts stock inventory tracking and coordinated directly with external PM and service vendors to reduce breakdown delays.</li>
+            <li><strong>End-to-End Domestic &amp; Export Production:</strong> Lead day-to-day shop-floor operations across tea cleaning systems, tea blending systems, automated tea-bag packaging lines, FFS lines, bulk tea packing, decorative caddies, and custom client orders to meet planned output, quality, and delivery schedules.</li>
+            <li><strong>16-Machine, 3-Shift Production MIS &amp; SOP Integration:</strong> Designed and implemented an Excel-based Production MIS covering <strong>16 machines across three shifts</strong>, integrating machine-wise log sheets, shift-level QA monitoring, efficiency tracking, and standardized SOPs to strengthen operational visibility and accountability.</li>
+            <li><strong>Online Efficiency Monitoring &amp; Process Improvement:</strong> Implemented active online efficiency monitoring on running lines to identify micro-stops early, tighten changeover discipline, drive RCA/CAPA, and improve line throughput.</li>
+            <li><strong>Preventive Maintenance Stock Inventory &amp; Vendor Coordination:</strong> Strengthened preventive maintenance (PM) coordination through spare-parts stock inventory tracking, vendor management, breakdown follow-up, and technical knowledge transfer for packaging machinery.</li>
             <li><strong>Production, Machinery &amp; Ancillary Equipment Troubleshooting:</strong> Led hands-on troubleshooting on primary packaging lines and coordinated ancillary machine production to keep downstream packing synchronized.</li>
             <li><strong>Quality &amp; Food Safety Enforcement:</strong> Maintained shop-floor adherence to GMP, HACCP, FSSAI, ISO, and workplace safety protocols through routine process checks and documentation.</li>
           </ul>
 
           <details class="detail-drawer" open>
             <summary>
-              <span>Cross-Functional Coordination, Technical Upgrade &amp; Team Contributions (4 Items)</span>
+              <span>Business Development, Cross-Functional Coordination &amp; Technical Upgrades (4 Items)</span>
               <span class="drawer-indicator" aria-hidden="true"></span>
             </summary>
             <div class="drawer-body">
               <ul class="clean-list">
+                <li><strong>Job-Work Client Acquisition &amp; Business Contribution:</strong> Actively contributed to business development by supporting the procurement of clients and customers for job-work production, helping expand the company’s job-work portfolio through reliable production execution, quality consistency, and close coordination with commercial and customer-facing teams.</li>
                 <li><strong>Work Orders &amp; Container Dispatches:</strong> Coordinated production execution, quality clearance, and warehouse readiness across <strong>16 work orders</strong> and export container dispatches.</li>
                 <li><strong>Microwave Heat-Treatment Upgrade Coordination:</strong> Coordinated technical execution and vendor follow-up supporting the plant's microwave heat-treatment system upgrade.</li>
                 <li><strong>IMA Technical Knowledge Transfer:</strong> Conducted structured technical knowledge transfer on IMA tea-bag machinery operation, setup, and troubleshooting for shop-floor operators and technical staff.</li>
-                <li><strong>Client Coordination &amp; Business Opportunity Support:</strong> Managed client specification alignment across Quality, Planning, Procurement, and Warehouse teams, and contributed technical and production feasibility inputs supporting <strong>four new business opportunities</strong>.</li>
               </ul>
             </div>
           </details>
@@ -2074,28 +2106,27 @@
               <div class="exp-title-group">
                 <h3>Production Engineer – Operations</h3>
                 <div class="exp-company">Aditya Birla Global Trading India Pvt. Ltd.</div>
-                <div class="designation-note">
-                  Official HR designation: Technician; functional responsibilities performed in production operations across a 10-year progressive tenure.
-                </div>
               </div>
             </div>
             <span class="exp-period">January 2016 – April 2026</span>
           </div>
 
           <ul class="clean-list">
-            <li><strong>Tea-Bag Manufacturing &amp; Production Execution:</strong> Executed daily tea-bag manufacturing and packaging operations across multi-shift schedules, aligning machine output with production plans and delivery priorities.</li>
+            <li><strong>Tea-Bag Manufacturing &amp; Production Execution:</strong> Executed daily tea-bag manufacturing and packaging operations across multi-shift schedules, spanning machine operation, production alignment, shop-floor supervision, and maintenance coordination.</li>
             <li><strong>Hands-On Machine Operation &amp; Troubleshooting:</strong> Operated and performed mechanical/operational troubleshooting on <strong>IMA C28, IMA EC15, Teepack Constanta, FFS packaging machines, CIJ coding systems, premix units, and plant compressors</strong>.</li>
             <li><strong>Manpower &amp; Shift Supervision:</strong> Supervised shop-floor operators and labour allocation across shifts while enforcing floor discipline, workplace safety, and uninterrupted process continuity.</li>
             <li><strong>Breakdown Monitoring &amp; Preventive Maintenance Coordination:</strong> Tracked machine breakdowns, maintained detailed <strong>machine logbooks and production reports</strong>, and coordinated preventive maintenance schedules, spare-parts requirements, and AMC vendor service visits.</li>
+            <li><strong>Workplace Emergency Fire Response &amp; Safety Training:</strong> Demonstrated decisive emergency-response capability by independently controlling an escalating workplace fire using a fire extinguisher to prevent escalation, and delivered practical emergency-response training to shop-floor teams.</li>
           </ul>
 
           <details class="detail-drawer">
             <summary>
-              <span>Material Coordination, Quality Checks &amp; Audit Readiness Details</span>
+              <span>Machine Procurement Support, Material Coordination &amp; Audit Readiness Details</span>
               <span class="drawer-indicator" aria-hidden="true"></span>
             </summary>
             <div class="drawer-body">
               <ul class="clean-list">
+                <li><strong>Machine Purchase &amp; Supplier Coordination:</strong> Supported procurement and machine purchase activities, including technical specification coordination and follow-up with equipment suppliers.</li>
                 <li><strong>Raw Material &amp; Packaging Material Coordination:</strong> Coordinated with stores, planning, and warehouse teams to verify tea blend and packaging material availability, supporting timely line feeding and dispatch readiness.</li>
                 <li><strong>Quality Checks &amp; Process Improvement:</strong> Performed routine in-process quality checks, supported HACCP implementation and ISO audit documentation, and contributed to shop-floor process improvement initiatives.</li>
               </ul>
@@ -2180,7 +2211,7 @@
             Structured production tracking, preventive maintenance governance, and inventory coordination tools used to run daily shift operations.
           </p>
           <div class="pill-list">
-            <span class="pill">Production MIS &amp; KPI Tracking</span>
+            <span class="pill">16-Machine 3-Shift MIS</span>
             <span class="pill">Machine Logbooks</span>
             <span class="pill">PM Stock &amp; AMC Follow-Up</span>
             <span class="pill">SAP (Operational Exposure)</span>
@@ -2248,7 +2279,7 @@
         <div class="comp-item">
           <span class="comp-num">09</span>
           <h3>MIS, KPI &amp; Production Reporting</h3>
-          <p>Maintaining accurate shift logbooks, online efficiency trackers, and management MIS dashboards.</p>
+          <p>Maintaining accurate shift logbooks, online efficiency trackers, and multi-shift management MIS dashboards.</p>
         </div>
         <div class="comp-item">
           <span class="comp-num">10</span>
@@ -2258,7 +2289,7 @@
         <div class="comp-item">
           <span class="comp-num">11</span>
           <h3>Dispatch &amp; Client Coordination</h3>
-          <p>Coordinating finished-goods readiness, work-order completion, and export container dispatches to client specs.</p>
+          <p>Coordinating finished-goods readiness, work-order completion, job-work specs, and export container dispatches.</p>
         </div>
         <div class="comp-item">
           <span class="comp-num">12</span>
@@ -2395,7 +2426,7 @@
     </div>
   </section>
 
-  <!-- 7b. Portfolio Deck -->
+  <!-- 7b. Portfolio Deck (Status-Style Auto-Looping Viewer) -->
   <section class="section-block reveal-on-scroll" id="portfolio-deck">
     <div class="section-header">
       <div class="section-title-group">
@@ -2408,8 +2439,9 @@
     </div>
 
     <div class="section-collapsible" id="portfolioDeckBody">
-      <div class="pf-viewer" id="pfViewer" tabindex="0" aria-label="Portfolio slide viewer. Use left and right arrow keys to change slides.">
-        <div class="pf-stage">
+      <div class="pf-viewer" id="pfViewer" tabindex="0" aria-label="Portfolio slide viewer. Automatically loops through 11 slides; use left and right arrow keys to navigate manually.">
+        <div class="pf-stage" id="pfStage">
+          <div class="pf-status-bars" id="pfStatusBars" aria-hidden="true"></div>
           <img
             id="pfImage"
             src="https://drive.google.com/thumbnail?id=1MEGzqUbkYvZiaYNWOf_Q9fDqScqLE8zc&amp;sz=w1600"
@@ -2417,12 +2449,14 @@
             width="1376"
             height="768"
           />
+          <span class="pf-status-pill" id="pfStatusPill">Auto-Loop &bull; Hover to Pause</span>
         </div>
         <div class="pf-bar">
           <div class="pf-nav">
-            <button type="button" id="pfPrev" aria-label="Previous slide" disabled>&larr; Prev</button>
+            <button type="button" id="pfPrev" aria-label="Previous slide">&larr; Prev</button>
             <span class="pf-count" id="pfCount" aria-live="polite">1 / 11</span>
             <button type="button" id="pfNext" aria-label="Next slide">Next &rarr;</button>
+            <button type="button" id="pfPlayToggle" class="is-playing" aria-pressed="true" aria-label="Pause or resume automatic slide loop">&#10074;&#10074; Pause</button>
           </div>
           <div class="pf-actions">
             <a
@@ -2500,8 +2534,8 @@
 
           <h4>9. Career Trajectory: From Execution to Ownership</h4>
           <ul>
-            <li>The Technical Foundation (Jan 2016 &ndash; Apr 2026): Production Engineer / Technician at Aditya Birla Global Trading India. 10 years of deep, hands-on machine operation and troubleshooting (IMA C28, Teepack, FFS). Mastered preventive maintenance coordination, daily multi-shift execution, and shop-floor manpower supervision.</li>
-            <li>Cross-Functional Leadership (May 2026 &ndash; Oct 2026): Senior Production Manager (Production &amp; QC) at Premier Tea Limited. Direct production ownership, production MIS implementation, and real-time tracking systems. Managed 16+ work orders/export dispatches, supported microwave heat-treatment upgrades, executed technical knowledge transfers, and aligned Procurement, QA, and Warehouse teams.</li>
+            <li>The Technical Foundation (Jan 2016 &ndash; Apr 2026): Production Engineer &ndash; Operations at Aditya Birla Global Trading India Pvt. Ltd. 10 years of deep, hands-on machine operation and troubleshooting (IMA C28, Teepack, FFS). Mastered preventive maintenance coordination, daily multi-shift execution, shop-floor manpower supervision, supplier procurement coordination, and emergency fire safety response.</li>
+            <li>Cross-Functional Leadership (May 2026 &ndash; Present): Senior Production Manager (Production &amp; QC) at Premier Tea Limited. Direct production ownership, 16-machine / 3-shift Excel Production MIS implementation, and real-time tracking systems. Managing 16+ work orders/export dispatches, supporting microwave heat-treatment upgrades, executing technical knowledge transfers, and supporting job-work client acquisition.</li>
           </ul>
 
           <h4>10. Verified Credentials &amp; Academic Framework</h4>
@@ -2514,7 +2548,7 @@
           </ul>
 
           <h4>11. Executive Availability &amp; Next Steps</h4>
-          <p>Target roles: Senior Production Manager | Manufacturing Manager | Production &amp; QC Manager | Production Excellence Manager. Sectors: Tea Manufacturing, Food Processing, FMCG. Based in Howrah / Kolkata; open to opportunities across India (immediate / discussable joining). Phone: +91 9051454677. Email: debjit9051454677@gmail.com.</p>
+          <p>Target roles: Senior Production Manager | Manufacturing Manager | Production &amp; QC Manager | Plant / Factory Operations. Sectors: Tea Manufacturing, Food Processing, FMCG. Based in Howrah / Kolkata; open to opportunities across India (notice period discussable). Phone: +91 9051454677. Email: debjit9051454677@gmail.com.</p>
         </div>
       </details>
     </div>
@@ -2598,7 +2632,7 @@
       </div>
       <div class="contact-links">
         <a
-          href="https://drive.google.com/uc?export=download&amp;id=1qTdYLF2kCX2ypAVDBZVrm82FYcen8hA2"
+          href="https://drive.google.com/uc?export=download&amp;id=1NpE3iV6kOne0s3BvdS_-4cZ4vSzk4Lhj"
           target="_blank"
           rel="noopener"
           class="btn btn-forest"
@@ -2806,7 +2840,7 @@
       }
     }, { passive: true });
 
-    // 6. Portfolio Deck Viewer (Google Drive Hosted Slides with Fallback & Preloading)
+    // 6. Portfolio Deck Viewer (Google Drive Slides + Status-Style Auto-Loop)
     function driveSlidePrimary(id) {
       return "https://drive.google.com/thumbnail?id=" + id + "&sz=w1600";
     }
@@ -2836,8 +2870,20 @@
     var pfCount = document.getElementById("pfCount");
     var pfPrev = document.getElementById("pfPrev");
     var pfNext = document.getElementById("pfNext");
+    var pfPlayToggle = document.getElementById("pfPlayToggle");
     var pfThumbs = document.getElementById("pfThumbs");
     var pfViewer = document.getElementById("pfViewer");
+    var pfStage = document.getElementById("pfStage");
+    var pfStatusBars = document.getElementById("pfStatusBars");
+    var pfStatusPill = document.getElementById("pfStatusPill");
+
+    var SLIDE_DURATION = 4500;
+    var autoPlaying = true;
+    var hoverPaused = false;
+    var elapsedMs = 0;
+    var lastTick = null;
+    var segFills = [];
+    var segButtons = [];
 
     if (pfImage) {
       pfImage.onerror = function () {
@@ -2849,7 +2895,9 @@
     }
 
     function preloadAdjacent(idx) {
-      [idx + 1, idx - 1].forEach(function (adj) {
+      var nextIdx = (idx + 1) % slides.length;
+      var prevIdx = (idx - 1 + slides.length) % slides.length;
+      [nextIdx, prevIdx].forEach(function (adj) {
         if (slides[adj]) {
           var img = new Image();
           img.src = driveSlidePrimary(slides[adj].id);
@@ -2857,23 +2905,73 @@
       });
     }
 
+    function updateStatusBars(progressPct) {
+      for (var i = 0; i < segFills.length; i++) {
+        if (i < pfIdx) {
+          segButtons[i].classList.add("is-done");
+          segFills[i].style.width = "100%";
+        } else if (i === pfIdx) {
+          segButtons[i].classList.remove("is-done");
+          segFills[i].style.width = Math.min(100, Math.max(0, progressPct)) + "%";
+        } else {
+          segButtons[i].classList.remove("is-done");
+          segFills[i].style.width = "0%";
+        }
+      }
+    }
+
     function showSlide(n) {
-      pfIdx = Math.max(0, Math.min(slides.length - 1, n));
+      pfIdx = ((n % slides.length) + slides.length) % slides.length;
+      elapsedMs = 0;
+      lastTick = performance.now();
+
       var current = slides[pfIdx];
       if (pfImage && current) {
         pfImage.src = driveSlidePrimary(current.id);
         pfImage.alt = current.alt;
       }
       if (pfCount) pfCount.textContent = (pfIdx + 1) + " / " + slides.length;
-      if (pfPrev) pfPrev.disabled = pfIdx === 0;
-      if (pfNext) pfNext.disabled = pfIdx === slides.length - 1;
       if (pfThumbs) {
         var btns = pfThumbs.querySelectorAll("button");
         for (var t = 0; t < btns.length; t++) {
           btns[t].setAttribute("aria-current", t === pfIdx ? "true" : "false");
         }
       }
+      updateStatusBars(0);
       preloadAdjacent(pfIdx);
+    }
+
+    function syncPlayUI() {
+      if (pfPlayToggle) {
+        pfPlayToggle.setAttribute("aria-pressed", autoPlaying ? "true" : "false");
+        pfPlayToggle.classList.toggle("is-playing", autoPlaying);
+        pfPlayToggle.innerHTML = autoPlaying ? "&#10074;&#10074; Pause" : "&#9654; Play";
+      }
+      if (pfStatusPill) {
+        if (!autoPlaying) {
+          pfStatusPill.textContent = "Paused";
+        } else if (hoverPaused) {
+          pfStatusPill.textContent = "Paused (Viewing)";
+        } else {
+          pfStatusPill.textContent = "Auto-Loop \u2022 Hover to Pause";
+        }
+      }
+    }
+
+    if (pfStatusBars) {
+      slides.forEach(function (s, i) {
+        var seg = document.createElement("button");
+        seg.type = "button";
+        seg.className = "pf-seg";
+        seg.setAttribute("aria-label", "Jump to slide " + (i + 1));
+        var fill = document.createElement("span");
+        fill.className = "pf-seg-fill";
+        seg.appendChild(fill);
+        seg.addEventListener("click", function () { showSlide(i); });
+        pfStatusBars.appendChild(seg);
+        segButtons.push(seg);
+        segFills.push(fill);
+      });
     }
 
     if (pfThumbs) {
@@ -2899,13 +2997,68 @@
 
     if (pfPrev) pfPrev.addEventListener("click", function () { showSlide(pfIdx - 1); });
     if (pfNext) pfNext.addEventListener("click", function () { showSlide(pfIdx + 1); });
+
+    if (pfPlayToggle) {
+      pfPlayToggle.addEventListener("click", function () {
+        autoPlaying = !autoPlaying;
+        lastTick = performance.now();
+        syncPlayUI();
+      });
+    }
+
+    if (pfStage) {
+      pfStage.addEventListener("mouseenter", function () {
+        hoverPaused = true;
+        syncPlayUI();
+      });
+      pfStage.addEventListener("mouseleave", function () {
+        hoverPaused = false;
+        lastTick = performance.now();
+        syncPlayUI();
+      });
+      pfStage.addEventListener("touchstart", function () {
+        hoverPaused = true;
+        syncPlayUI();
+      }, { passive: true });
+      pfStage.addEventListener("touchend", function () {
+        hoverPaused = false;
+        lastTick = performance.now();
+        syncPlayUI();
+      }, { passive: true });
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) {
+        lastTick = performance.now();
+      }
+    });
+
     if (pfViewer) {
       pfViewer.addEventListener("keydown", function (e) {
         if (e.key === "ArrowLeft") showSlide(pfIdx - 1);
         if (e.key === "ArrowRight") showSlide(pfIdx + 1);
       });
     }
+
+    function statusLoop(now) {
+      if (lastTick === null) lastTick = now;
+      var delta = now - lastTick;
+      lastTick = now;
+
+      if (autoPlaying && !hoverPaused && !document.hidden) {
+        elapsedMs += delta;
+        if (elapsedMs >= SLIDE_DURATION) {
+          showSlide(pfIdx + 1);
+        } else {
+          updateStatusBars((elapsedMs / SLIDE_DURATION) * 100);
+        }
+      }
+      window.requestAnimationFrame(statusLoop);
+    }
+
     showSlide(0);
+    syncPlayUI();
+    window.requestAnimationFrame(statusLoop);
   })();
 </script>
 </body>

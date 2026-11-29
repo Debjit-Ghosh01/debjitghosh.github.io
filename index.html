@@ -64,6 +64,18 @@
         "name": "Don Bosco Technical School"
       }
     ],
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "certification",
+        "name": "FSSAI FoSTaC Certified Food Safety Supervisor (Advance Manufacturing)"
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "certification",
+        "name": "Lean Six Sigma White Belt (CSSC)"
+      }
+    ],
     "knowsAbout": [
       "Tea Manufacturing",
       "Tea Processing",
@@ -189,6 +201,100 @@
     }
     .skip-link:focus {
       top: 0.75rem;
+    }
+
+    /* =========================================================
+       INDUSTRIAL MONOCHROME & SINGLE-ACCENT SVG ICONS
+    ========================================================= */
+    .ui-icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+      vertical-align: -0.18em;
+    }
+
+    .ui-icon-sm {
+      width: 14px;
+      height: 14px;
+    }
+
+    .ui-icon-md {
+      width: 19px;
+      height: 19px;
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .hero-meta-item .ui-icon {
+      color: var(--amber-light);
+    }
+
+    .snap-label-row {
+      display: flex;
+      align-items: center;
+      gap: 0.38rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .snap-label-row .ui-icon {
+      color: var(--accent-label);
+    }
+
+    .snap-cell.amber-accent .snap-label-row .ui-icon {
+      color: var(--amber);
+    }
+
+    .card-title-icon {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .card-icon-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--forest-soft);
+      border: 1px solid var(--forest-border);
+      color: var(--accent-label);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-icon-badge.amber {
+      background: var(--amber-tint);
+      border-color: var(--amber-border);
+      color: var(--badge-amber-text);
+    }
+
+    .kpi-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .comp-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.3rem;
+    }
+
+    .comp-top-row .ui-icon {
+      color: var(--muted);
     }
 
     /* =========================================================
@@ -694,7 +800,6 @@
       text-transform: uppercase;
       letter-spacing: 0.55px;
       color: var(--accent-label);
-      margin-bottom: 0.15rem;
     }
 
     .snap-value {
@@ -966,7 +1071,6 @@
       color: var(--metric-color);
       letter-spacing: -0.4px;
       line-height: 1.15;
-      margin-bottom: 0.3rem;
     }
 
     .achievement-title {
@@ -1091,6 +1195,9 @@
     }
 
     .exp-period {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
       background: var(--forest-soft);
       color: var(--accent-label);
       border: 1px solid var(--forest-border);
@@ -1152,25 +1259,25 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.6rem;
       margin-bottom: 0.75rem;
-      padding-bottom: 0.55rem;
+      padding-bottom: 0.6rem;
       border-bottom: 1px solid var(--border);
     }
 
     .tech-card-head h3 {
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--heading-color);
       letter-spacing: -0.1px;
     }
 
     .exposure-badge {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.35px;
-      padding: 0.22rem 0.6rem;
+      padding: 0.22rem 0.58rem;
       border-radius: 4px;
       background: var(--forest-soft);
       color: var(--accent-label);
@@ -1239,8 +1346,7 @@
       font-weight: 800;
       color: var(--accent-label);
       letter-spacing: 0.4px;
-      display: block;
-      margin-bottom: 0.2rem;
+      display: inline-block;
     }
 
     .comp-item h3 {
@@ -1304,13 +1410,19 @@
       box-shadow: var(--shadow-hover);
     }
 
-    .compliance-card h3 {
+    .compliance-card-head {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compliance-card-head h3 {
       font-size: 1.02rem;
       font-weight: 700;
       color: var(--heading-color);
-      margin-bottom: 0.65rem;
-      padding-bottom: 0.45rem;
-      border-bottom: 1px solid var(--border);
     }
 
     /* Education & Verified Credentials */
@@ -1335,13 +1447,19 @@
       box-shadow: var(--shadow-hover);
     }
 
-    .edu-card h3 {
+    .edu-card-head {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-card-head h3 {
       font-size: 1.05rem;
       font-weight: 700;
       color: var(--heading-color);
-      margin-bottom: 0.85rem;
-      padding-bottom: 0.45rem;
-      border-bottom: 1px solid var(--border);
     }
 
     .credential-list {
@@ -1419,6 +1537,9 @@
     }
 
     .direct-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
       font-size: 0.84rem;
       font-weight: 700;
       color: var(--accent-label);
@@ -1553,7 +1674,9 @@
 
     @media (max-width: 820px) {
       .nav-toggle {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
       }
 
       .nav-links {
@@ -1680,7 +1803,7 @@
     }
     .pf-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.85rem 1.1rem; border-top: 1px solid var(--border); }
     .pf-nav { display: flex; align-items: center; gap: 0.55rem; }
-    .pf-nav button { font: inherit; font-weight: 700; font-size: 0.85rem; padding: 0.5rem 0.9rem; border-radius: var(--radius); border: 1px solid var(--pill-border); background: var(--white); color: var(--heading-color); cursor: pointer; }
+    .pf-nav button { font: inherit; font-weight: 700; font-size: 0.85rem; padding: 0.5rem 0.9rem; border-radius: var(--radius); border: 1px solid var(--pill-border); background: var(--white); color: var(--heading-color); cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; }
     .pf-nav button:hover:not(:disabled) { background: var(--forest-soft); border-color: var(--forest); }
     .pf-nav button.is-playing { border-color: var(--amber); color: var(--accent-label); }
     .pf-count { font-size: 0.85rem; font-weight: 700; color: var(--slate); min-width: 4.5rem; text-align: center; }
@@ -1690,7 +1813,7 @@
     .pf-thumbs button[aria-current="true"] { border-color: var(--amber-light); opacity: 1; }
     .pf-thumbs img { width: 96px; height: auto; display: block; border-radius: 2px; }
     .pf-text { margin-top: 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--white); }
-    .pf-text summary { cursor: pointer; padding: 0.9rem 1.1rem; font-weight: 700; color: var(--heading-color); }
+    .pf-text summary { cursor: pointer; padding: 0.9rem 1.1rem; font-weight: 700; color: var(--heading-color); display: flex; align-items: center; gap: 0.5rem; }
     .pf-text-body { padding: 0 1.1rem 1.1rem; color: var(--slate); font-size: 0.9rem; }
     .pf-text-body h4 { margin: 1rem 0 0.3rem; font-size: 0.92rem; color: var(--heading-color); }
     .pf-text-body p, .pf-text-body ul { margin: 0 0 0.4rem; }
@@ -1699,6 +1822,91 @@
   </style>
 </head>
 <body>
+
+<!-- Industrial Vector Icon Sprite (Lucide-inspired 1.85px stroke) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+  <symbol id="ico-pin" viewBox="0 0 24 24">
+    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+  </symbol>
+  <symbol id="ico-phone" viewBox="0 0 24 24">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+  </symbol>
+  <symbol id="ico-mail" viewBox="0 0 24 24">
+    <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+  </symbol>
+  <symbol id="ico-link" viewBox="0 0 24 24">
+    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>
+  </symbol>
+  <symbol id="ico-download" viewBox="0 0 24 24">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+  </symbol>
+  <symbol id="ico-file" viewBox="0 0 24 24">
+    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/>
+  </symbol>
+  <symbol id="ico-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+  </symbol>
+  <symbol id="ico-cog" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+  </symbol>
+  <symbol id="ico-shield" viewBox="0 0 24 24">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>
+  </symbol>
+  <symbol id="ico-briefcase" viewBox="0 0 24 24">
+    <rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+  </symbol>
+  <symbol id="ico-trend-up" viewBox="0 0 24 24">
+    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+  </symbol>
+  <symbol id="ico-trend-down" viewBox="0 0 24 24">
+    <polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>
+  </symbol>
+  <symbol id="ico-users" viewBox="0 0 24 24">
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+  </symbol>
+  <symbol id="ico-cpu" viewBox="0 0 24 24">
+    <rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>
+  </symbol>
+  <symbol id="ico-layers" viewBox="0 0 24 24">
+    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+  </symbol>
+  <symbol id="ico-wrench" viewBox="0 0 24 24">
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+  </symbol>
+  <symbol id="ico-chart" viewBox="0 0 24 24">
+    <line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/>
+  </symbol>
+  <symbol id="ico-award" viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+  </symbol>
+  <symbol id="ico-clipboard" viewBox="0 0 24 24">
+    <rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>
+  </symbol>
+  <symbol id="ico-grad" viewBox="0 0 24 24">
+    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+  </symbol>
+  <symbol id="ico-calendar" viewBox="0 0 24 24">
+    <rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+  </symbol>
+  <symbol id="ico-sliders" viewBox="0 0 24 24">
+    <line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/>
+  </symbol>
+  <symbol id="ico-package" viewBox="0 0 24 24">
+    <path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/>
+  </symbol>
+  <symbol id="ico-truck" viewBox="0 0 24 24">
+    <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>
+  </symbol>
+  <symbol id="ico-git-merge" viewBox="0 0 24 24">
+    <circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/>
+  </symbol>
+  <symbol id="ico-search-check" viewBox="0 0 24 24">
+    <path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+  </symbol>
+  <symbol id="ico-menu" viewBox="0 0 24 24">
+    <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+  </symbol>
+</svg>
 
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -1817,6 +2025,7 @@
         aria-expanded="false"
         aria-controls="primaryNavLinks"
       >
+        <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-menu"/></svg>
         Menu
       </button>
     </div>
@@ -1855,10 +2064,10 @@
         Hands-on production and operations professional combining 10+ years of automated tea-bag, tea processing, and multi-format packaging execution with production planning, quality control (GMP, HACCP, FSSAI), preventive maintenance coordination, and direct supervision of 80+ shop-floor personnel.
       </p>
       <div class="hero-meta hero-anim-3">
-        <span>Howrah, West Bengal, India</span>
-        <a href="tel:+919051454677">+91 9051454677</a>
-        <a href="mailto:debjit9051454677@gmail.com">debjit9051454677@gmail.com</a>
-        <a href="https://www.linkedin.com/in/debjit-ghosh-038348166" target="_blank" rel="noopener">LinkedIn Profile</a>
+        <span class="hero-meta-item"><svg class="ui-icon" aria-hidden="true"><use href="#ico-pin"/></svg> Howrah, West Bengal, India</span>
+        <a class="hero-meta-item" href="tel:+919051454677"><svg class="ui-icon" aria-hidden="true"><use href="#ico-phone"/></svg> +91 9051454677</a>
+        <a class="hero-meta-item" href="mailto:debjit9051454677@gmail.com"><svg class="ui-icon" aria-hidden="true"><use href="#ico-mail"/></svg> debjit9051454677@gmail.com</a>
+        <a class="hero-meta-item" href="https://www.linkedin.com/in/debjit-ghosh-038348166" target="_blank" rel="noopener"><svg class="ui-icon" aria-hidden="true"><use href="#ico-link"/></svg> LinkedIn Profile</a>
       </div>
       <div class="hero-actions hero-anim-3">
         <a
@@ -1867,6 +2076,7 @@
           rel="noopener"
           class="btn btn-amber"
         >
+          <svg class="ui-icon" aria-hidden="true"><use href="#ico-download"/></svg>
           Download CV (PDF)
         </a>
         <a
@@ -1875,9 +2085,11 @@
           rel="noopener"
           class="btn btn-ghost"
         >
+          <svg class="ui-icon" aria-hidden="true"><use href="#ico-file"/></svg>
           View CV Online
         </a>
         <a href="mailto:debjit9051454677@gmail.com" class="btn btn-ghost">
+          <svg class="ui-icon" aria-hidden="true"><use href="#ico-mail"/></svg>
           Email Directly
         </a>
       </div>
@@ -1889,19 +2101,31 @@
 <div class="recruiter-snapshot reveal-on-scroll" role="region" aria-label="Recruiter Quick Snapshot">
   <div class="snapshot-inner">
     <div class="snap-cell">
-      <span class="snap-label">Domain &amp; Tenure</span>
+      <div class="snap-label-row">
+        <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-clock"/></svg>
+        <span class="snap-label">Domain &amp; Tenure</span>
+      </div>
       <span class="snap-value">10+ Years &bull; Tea Processing &amp; FMCG Packaging</span>
     </div>
     <div class="snap-cell">
-      <span class="snap-label">Core Lines &amp; Formats</span>
+      <div class="snap-label-row">
+        <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-cog"/></svg>
+        <span class="snap-label">Core Lines &amp; Formats</span>
+      </div>
       <span class="snap-value">IMA, Teepack, FFS, Cleaning, Blending, Bulk &amp; Caddies</span>
     </div>
     <div class="snap-cell">
-      <span class="snap-label">Food Safety &amp; Foundation</span>
+      <div class="snap-label-row">
+        <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-shield"/></svg>
+        <span class="snap-label">Food Safety &amp; Foundation</span>
+      </div>
       <span class="snap-value">FSSAI FoSTaC Certified &bull; GMP / HACCP &bull; B.Com + ITI Fitter</span>
     </div>
     <div class="snap-cell amber-accent">
-      <span class="snap-label">Hiring &amp; Mobility</span>
+      <div class="snap-label-row">
+        <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-briefcase"/></svg>
+        <span class="snap-label">Hiring &amp; Mobility</span>
+      </div>
       <span class="snap-value">Open to Senior Production Roles &bull; Notice &amp; Location Discussable</span>
     </div>
   </div>
@@ -1911,7 +2135,10 @@
 
   <!-- Global Expand / Collapse All Toolbar -->
   <div class="reveal-on-scroll" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.75rem; padding: 0.75rem 1rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm);">
-    <span style="font-size: 0.84rem; font-weight: 600; color: var(--muted);">Section &amp; Detail Controls</span>
+    <span style="display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.84rem; font-weight: 600; color: var(--muted);">
+      <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-sliders"/></svg>
+      Section &amp; Detail Controls
+    </span>
     <div class="section-controls">
       <button type="button" class="ctrl-btn" id="expandAllBtn">+ Expand All Details</button>
       <button type="button" class="ctrl-btn" id="collapseAllBtn">&minus; Collapse All Details</button>
@@ -1965,7 +2192,10 @@
       <div class="achievements-grid">
         <article class="achievement-card">
           <div>
-            <div class="achievement-metric" data-count-target="18" data-count-prefix="+" data-count-suffix="%">+18%</div>
+            <div class="kpi-header-row">
+              <div class="achievement-metric" data-count-target="18" data-count-prefix="+" data-count-suffix="%">+18%</div>
+              <span class="card-icon-badge" aria-hidden="true"><svg class="ui-icon ui-icon-md"><use href="#ico-trend-up"/></svg></span>
+            </div>
             <h3 class="achievement-title">Production Efficiency Improvement</h3>
             <p class="achievement-desc">
               Improved line output and machine utilization through structured shift alignment, line balancing, bottleneck reduction, and disciplined operator deployment.
@@ -1986,7 +2216,10 @@
 
         <article class="achievement-card">
           <div>
-            <div class="achievement-metric" data-count-target="12" data-count-prefix="-" data-count-suffix="%">-12%</div>
+            <div class="kpi-header-row">
+              <div class="achievement-metric" data-count-target="12" data-count-prefix="-" data-count-suffix="%">-12%</div>
+              <span class="card-icon-badge amber" aria-hidden="true"><svg class="ui-icon ui-icon-md"><use href="#ico-trend-down"/></svg></span>
+            </div>
             <h3 class="achievement-title">Material Wastage Reduction</h3>
             <p class="achievement-desc">
               Reduced packaging material scrap and rework through tighter machine setup discipline, seal-integrity monitoring, changeover control, and root-cause corrective actions.
@@ -2007,7 +2240,10 @@
 
         <article class="achievement-card">
           <div>
-            <div class="achievement-metric" data-count-target="80" data-count-prefix="" data-count-suffix="+ Personnel">80+ Personnel</div>
+            <div class="kpi-header-row">
+              <div class="achievement-metric" data-count-target="80" data-count-prefix="" data-count-suffix="+ Personnel">80+ Personnel</div>
+              <span class="card-icon-badge" aria-hidden="true"><svg class="ui-icon ui-icon-md"><use href="#ico-users"/></svg></span>
+            </div>
             <h3 class="achievement-title">Direct Workforce Supervision</h3>
             <p class="achievement-desc">
               Directly supervised multi-shift shop-floor operators, technicians, and line helpers—managing shift rosters, workstation allocation, safety discipline, and daily output accountability.
@@ -2061,7 +2297,7 @@
                 <div class="exp-company">Premier Tea Limited | Kolkata, West Bengal</div>
               </div>
             </div>
-            <span class="exp-period">May 2026 – Present</span>
+            <span class="exp-period"><svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-calendar"/></svg> May 2026 – Present</span>
           </div>
 
           <div class="exp-group-label">Direct Production Ownership &amp; Systems Implemented</div>
@@ -2108,7 +2344,7 @@
                 <div class="exp-company">Aditya Birla Global Trading India Pvt. Ltd.</div>
               </div>
             </div>
-            <span class="exp-period">January 2016 – April 2026</span>
+            <span class="exp-period"><svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-calendar"/></svg> January 2016 – April 2026</span>
           </div>
 
           <ul class="clean-list">
@@ -2153,7 +2389,10 @@
       <div class="tech-grid">
         <div class="tech-card">
           <div class="tech-card-head">
-            <h3>Automated Tea-Bag &amp; Pouch Packaging Lines</h3>
+            <div class="card-title-icon">
+              <span class="card-icon-badge amber" aria-hidden="true"><svg class="ui-icon"><use href="#ico-cpu"/></svg></span>
+              <h3>Automated Tea-Bag &amp; Pouch Packaging Lines</h3>
+            </div>
             <span class="exposure-badge amber">Hands-On Operation &amp; Troubleshooting</span>
           </div>
           <p>
@@ -2170,7 +2409,10 @@
 
         <div class="tech-card">
           <div class="tech-card-head">
-            <h3>Tea Processing, Blending &amp; Multi-Format Packing</h3>
+            <div class="card-title-icon">
+              <span class="card-icon-badge amber" aria-hidden="true"><svg class="ui-icon"><use href="#ico-layers"/></svg></span>
+              <h3>Tea Processing, Blending &amp; Multi-Format Packing</h3>
+            </div>
             <span class="exposure-badge amber">Production Execution &amp; Supervision</span>
           </div>
           <p>
@@ -2188,7 +2430,10 @@
 
         <div class="tech-card">
           <div class="tech-card-head">
-            <h3>Plant Utilities &amp; Auxiliary Systems</h3>
+            <div class="card-title-icon">
+              <span class="card-icon-badge" aria-hidden="true"><svg class="ui-icon"><use href="#ico-wrench"/></svg></span>
+              <h3>Plant Utilities &amp; Auxiliary Systems</h3>
+            </div>
             <span class="exposure-badge">Operation &amp; Maintenance Coordination</span>
           </div>
           <p>
@@ -2204,7 +2449,10 @@
 
         <div class="tech-card">
           <div class="tech-card-head">
-            <h3>Shop-Floor Tracking, Maintenance &amp; ERP Tools</h3>
+            <div class="card-title-icon">
+              <span class="card-icon-badge" aria-hidden="true"><svg class="ui-icon"><use href="#ico-chart"/></svg></span>
+              <h3>Shop-Floor Tracking, Maintenance &amp; ERP Tools</h3>
+            </div>
             <span class="exposure-badge">Operational Reporting &amp; Exposure</span>
           </div>
           <p>
@@ -2237,62 +2485,98 @@
     <div class="section-collapsible" id="competenciesBody">
       <div class="competencies-grid">
         <div class="comp-item">
-          <span class="comp-num">01</span>
+          <div class="comp-top-row">
+            <span class="comp-num">01</span>
+            <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-calendar"/></svg>
+          </div>
           <h3>Production Planning &amp; Execution</h3>
           <p>Translating domestic and export schedules into daily shift targets, line allocation, and on-time order fulfillment.</p>
         </div>
         <div class="comp-item">
-          <span class="comp-num">02</span>
+          <div class="comp-top-row">
+            <span class="comp-num">02</span>
+            <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-layers"/></svg>
+          </div>
           <h3>Tea Processing, Blending &amp; Packaging</h3>
           <p>Managing cleaning, batch blending consistency, tea-bag lines, bulk packing, caddies, and custom SKUs.</p>
         </div>
         <div class="comp-item">
-          <span class="comp-num">03</span>
+          <div class="comp-top-row">
+            <span class="comp-num">03</span>
+            <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-cpu"/></svg>
+          </div>
           <h3>Automated Packaging Machinery</h3>
           <p>Hands-on operation, changeover control, and troubleshooting across IMA, Teepack, FFS, and coding systems.</p>
         </div>
         <div class="comp-item">
-          <span class="comp-num">04</span>
+          <div class="comp-top-row">
+            <span class="comp-num">04</span>
+            <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-shield"/></svg>
+          </div>
           <h3>Quality Assurance &amp; Food Safety</h3>
           <p>Enforcing in-process quality checks, hygiene discipline, batch traceability, and audit-ready shop-floor records.</p>
         </div>
         <div class="comp-item">
-          <span class="comp-num">05</span>
+          <div class="comp-top-row">
+            <span class="comp-num">05</span>
+            <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-wrench"/></svg>
+          </div>
           <h3>Preventive Maintenance &amp; Breakdown Coordination</h3>
           <p>Minimizing unplanned downtime through PM schedules, spare-parts inventory tracking, and AMC vendor coordination.</p>
         </div>
         <div class="comp-item">
-          <span class="comp-num">06</span>
+          <div class="comp-top-row">
+            <span class="comp-num">06</span>
+            <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-users"/></svg>
+          </div>
           <h3>Manpower &amp; Shift Management</h3>
           <p>Direct supervision of 80+ shop-floor personnel, shift rostering, skill deployment, and workplace safety discipline.</p>
         </div>
         <div class="comp-item">
-          <span class="comp-num">07</span>
+          <div class="comp-top-row">
+            <span class="comp-num">07</span>
+            <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-search-check"/></svg>
+          </div>
           <h3>Root Cause Analysis &amp; CAPA</h3>
           <p>Investigating recurring machine stoppages and quality deviations to implement lasting corrective and preventive actions.</p>
         </div>
         <div class="comp-item">
-          <span class="comp-num">08</span>
+          <div class="comp-top-row">
+            <span class="comp-num">08</span>
+            <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-trend-up"/></svg>
+          </div>
           <h3>Lean Manufacturing, 5S &amp; Continuous Improvement</h3>
           <p>Driving workplace organization, waste reduction (-12%), and line efficiency gains (+18%) on the shop floor.</p>
         </div>
         <div class="comp-item">
-          <span class="comp-num">09</span>
+          <div class="comp-top-row">
+            <span class="comp-num">09</span>
+            <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-chart"/></svg>
+          </div>
           <h3>MIS, KPI &amp; Production Reporting</h3>
           <p>Maintaining accurate shift logbooks, online efficiency trackers, and multi-shift management MIS dashboards.</p>
         </div>
         <div class="comp-item">
-          <span class="comp-num">10</span>
+          <div class="comp-top-row">
+            <span class="comp-num">10</span>
+            <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-package"/></svg>
+          </div>
           <h3>Inventory &amp; Material Coordination</h3>
           <p>Aligning raw tea, packaging BOMs, and preventive maintenance spares with stores and procurement teams.</p>
         </div>
         <div class="comp-item">
-          <span class="comp-num">11</span>
+          <div class="comp-top-row">
+            <span class="comp-num">11</span>
+            <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-truck"/></svg>
+          </div>
           <h3>Dispatch &amp; Client Coordination</h3>
           <p>Coordinating finished-goods readiness, work-order completion, job-work specs, and export container dispatches.</p>
         </div>
         <div class="comp-item">
-          <span class="comp-num">12</span>
+          <div class="comp-top-row">
+            <span class="comp-num">12</span>
+            <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-git-merge"/></svg>
+          </div>
           <h3>Cross-Functional Collaboration</h3>
           <p>Bridging Production, Quality, Maintenance, Planning, Procurement, and Warehouse for smooth plant flow.</p>
         </div>
@@ -2335,7 +2619,10 @@
     <div class="section-collapsible" id="complianceBody">
       <div class="compliance-grid">
         <div class="compliance-card">
-          <h3>Formal Certification</h3>
+          <div class="compliance-card-head">
+            <span class="card-icon-badge amber" aria-hidden="true"><svg class="ui-icon"><use href="#ico-award"/></svg></span>
+            <h3>Formal Certification</h3>
+          </div>
           <ul class="clean-list">
             <li><strong>FSSAI FoSTaC Certified Food Safety Supervisor (Advance Manufacturing):</strong> Formally certified via offline training at Smart Management Consultancy (SMC Training Centre), Kolkata (Issued: 20 July 2026; Valid through 20 July 2028).</li>
             <li>Applies statutory food-safety, hygiene, and critical-control-point principles directly to tea processing and packaging lines.</li>
@@ -2343,7 +2630,10 @@
         </div>
 
         <div class="compliance-card">
-          <h3>Practical Shop-Floor Execution</h3>
+          <div class="compliance-card-head">
+            <span class="card-icon-badge" aria-hidden="true"><svg class="ui-icon"><use href="#ico-clipboard"/></svg></span>
+            <h3>Practical Shop-Floor Execution</h3>
+          </div>
           <ul class="clean-list">
             <li><strong>GMP &amp; Plant Hygiene:</strong> Enforcing personal hygiene, line clearance, foreign-matter control, and clean-room discipline across tea cleaning, blending, and packing zones.</li>
             <li><strong>HACCP &amp; ISO Audit Support:</strong> Executing HACCP critical control monitoring, maintaining batch traceability logs, and supporting internal/external ISO audit readiness.</li>
@@ -2352,7 +2642,10 @@
         </div>
 
         <div class="compliance-card">
-          <h3>Operational Systems &amp; ERP Exposure</h3>
+          <div class="compliance-card-head">
+            <span class="card-icon-badge" aria-hidden="true"><svg class="ui-icon"><use href="#ico-chart"/></svg></span>
+            <h3>Operational Systems &amp; ERP Exposure</h3>
+          </div>
           <ul class="clean-list">
             <li><strong>SAP Exposure:</strong> Practical working exposure to SAP for production tracking, material availability checks, and inventory coordination alongside warehouse and planning teams.</li>
             <li><strong>Documentation &amp; Traceability:</strong> Governing shift machine logbooks, batch blending records, preventive maintenance logs, and MIS reporting.</li>
@@ -2377,7 +2670,10 @@
     <div class="section-collapsible" id="educationBody">
       <div class="edu-grid">
         <div class="edu-card">
-          <h3>Academic &amp; Technical Education</h3>
+          <div class="edu-card-head">
+            <span class="card-icon-badge" aria-hidden="true"><svg class="ui-icon"><use href="#ico-grad"/></svg></span>
+            <h3>Academic &amp; Technical Education</h3>
+          </div>
           <ul class="credential-list">
             <li>
               <strong>Bachelor of Commerce (B.Com)</strong>
@@ -2395,7 +2691,10 @@
         </div>
 
         <div class="edu-card">
-          <h3>Verified Certifications &amp; Languages</h3>
+          <div class="edu-card-head">
+            <span class="card-icon-badge amber" aria-hidden="true"><svg class="ui-icon"><use href="#ico-shield"/></svg></span>
+            <h3>Verified Certifications &amp; Languages</h3>
+          </div>
           <ul class="credential-list">
             <li>
               <strong>FoSTaC Certified – Food Safety Supervisor (Advance Manufacturing)</strong>
@@ -2466,6 +2765,7 @@
               id="pfPdfDownload"
               class="btn btn-forest"
             >
+              <svg class="ui-icon" aria-hidden="true"><use href="#ico-download"/></svg>
               Download Portfolio (PDF)
             </a>
             <a
@@ -2475,6 +2775,7 @@
               id="pfPdfOpen"
               class="btn btn-outline-dark"
             >
+              <svg class="ui-icon" aria-hidden="true"><use href="#ico-link"/></svg>
               Open Full PDF
             </a>
           </div>
@@ -2483,7 +2784,10 @@
       </div>
 
       <details class="pf-text">
-        <summary>Read the portfolio as text</summary>
+        <summary>
+          <svg class="ui-icon" aria-hidden="true"><use href="#ico-file"/></svg>
+          Read the portfolio as text
+        </summary>
         <div class="pf-text-body">
           <h4>1. Senior Production &amp; Manufacturing Leadership &mdash; Debjit Ghosh</h4>
           <p>10+ Years Shop-Floor Mastery | FMCG &amp; Tea Manufacturing | High-Speed Automation | Plant Compliance. Location: Howrah, West Bengal. Domain: Tea Processing &amp; FMCG Packaging. Availability: Open to Senior Roles.</p>
@@ -2588,6 +2892,7 @@
               rel="noopener"
               class="direct-link"
             >
+              <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-link"/></svg>
               Open video directly in Google Drive
             </a>
           </div>
@@ -2613,6 +2918,7 @@
               rel="noopener"
               class="direct-link"
             >
+              <svg class="ui-icon ui-icon-sm" aria-hidden="true"><use href="#ico-link"/></svg>
               Open video directly in Google Drive
             </a>
           </div>
@@ -2637,9 +2943,11 @@
           rel="noopener"
           class="btn btn-forest"
         >
+          <svg class="ui-icon" aria-hidden="true"><use href="#ico-download"/></svg>
           Download CV (PDF)
         </a>
         <a href="mailto:debjit9051454677@gmail.com" class="btn btn-outline-dark">
+          <svg class="ui-icon" aria-hidden="true"><use href="#ico-mail"/></svg>
           debjit9051454677@gmail.com
         </a>
         <a
@@ -2648,6 +2956,7 @@
           rel="noopener"
           class="btn btn-outline-dark"
         >
+          <svg class="ui-icon" aria-hidden="true"><use href="#ico-link"/></svg>
           LinkedIn
         </a>
       </div>

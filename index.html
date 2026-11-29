@@ -2444,7 +2444,7 @@
           <div class="pf-status-bars" id="pfStatusBars" aria-hidden="true"></div>
           <img
             id="pfImage"
-            src="https://drive.google.com/thumbnail?id=1MEGzqUbkYvZiaYNWOf_Q9fDqScqLE8zc&amp;sz=w1600"
+            src="https://lh3.googleusercontent.com/d/1MEGzqUbkYvZiaYNWOf_Q9fDqScqLE8zc=w1600"
             alt="01. Senior Production &amp; Manufacturing Leadership — Debjit Ghosh"
             width="1376"
             height="768"
@@ -2840,15 +2840,18 @@
       }
     }, { passive: true });
 
-    // 6. Portfolio Deck Viewer (Google Drive Slides + Status-Style Auto-Loop)
+    // 6. Portfolio Deck Viewer (Resilient Multi-Endpoint Drive Loader + Status Auto-Loop)
     function driveSlidePrimary(id) {
-      return "https://drive.google.com/thumbnail?id=" + id + "&sz=w1600";
+      return "https://lh3.googleusercontent.com/d/" + id + "=w1600";
+    }
+    function driveSlideFallback1(id) {
+      return "https://drive.google.com/thumbnail?id=" + id + "&sz=w1200";
+    }
+    function driveSlideFallback2(id) {
+      return "https://drive.google.com/uc?export=view&id=" + id;
     }
     function driveSlideThumb(id) {
-      return "https://drive.google.com/thumbnail?id=" + id + "&sz=w320";
-    }
-    function driveSlideFallback(id) {
-      return "https://lh3.googleusercontent.com/d/" + id;
+      return "https://lh3.googleusercontent.com/d/" + id + "=w320";
     }
 
     var slides = [
@@ -2888,8 +2891,14 @@
     if (pfImage) {
       pfImage.onerror = function () {
         var current = slides[pfIdx];
-        if (current && this.src.indexOf("googleusercontent.com") === -1) {
-          this.src = driveSlideFallback(current.id);
+        if (!current) return;
+        var step = parseInt(this.getAttribute("data-retry") || "0", 10);
+        if (step === 0) {
+          this.setAttribute("data-retry", "1");
+          this.src = driveSlideFallback1(current.id);
+        } else if (step === 1) {
+          this.setAttribute("data-retry", "2");
+          this.src = driveSlideFallback2(current.id);
         }
       };
     }
@@ -2927,6 +2936,7 @@
 
       var current = slides[pfIdx];
       if (pfImage && current) {
+        pfImage.setAttribute("data-retry", "0");
         pfImage.src = driveSlidePrimary(current.id);
         pfImage.alt = current.alt;
       }
@@ -2983,8 +2993,8 @@
         var tImg = document.createElement("img");
         tImg.src = driveSlideThumb(s.id);
         tImg.onerror = function () {
-          if (this.src.indexOf("googleusercontent.com") === -1) {
-            this.src = driveSlideFallback(s.id);
+          if (this.src.indexOf("drive.google.com") === -1) {
+            this.src = "https://drive.google.com/thumbnail?id=" + s.id + "&sz=w320";
           }
         };
         tImg.alt = "";
